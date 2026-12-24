@@ -1,0 +1,208 @@
+--- a/baselines/POP/MIP_model.py
++++ b/baselines/POP/MIP_model.py
+@@ -97,6 +97,11 @@
+     if model.status in [GRB.INFEASIBLE, GRB.INF_OR_UNBD]:
+         print('MIP solving error, Infeasible or Out of Bound')
+     x_increment = np.zeros([service_num, machine_num], dtype=int)
++    if model.SolCount == 0:
++        # [ours] TimeLimit reached before any feasible solution: this part places nothing here and its
++        # containers go to the repo first-fit completion (the original code raised AttributeError here)
++        print("[ours] POP part: no feasible solution within TimeLimit")
++        return x_increment
+     for service in valid_service_list:
+         for machine in valid_machine_list:
+             x_increment[service][machine] = x[service, machine].getAttr("x")
+--- a/baselines/POP/POP_workflow_controller.py
++++ b/baselines/POP/POP_workflow_controller.py
+@@ -51,6 +51,7 @@
+      machine_type_index_2_node_level_list, anti_affinity_list, global_traffic, \
+      service_index_2_container_index_dict, container_index_2_container_name_list = \
+      read_from_json_stream(input_json_stream)
++    _t_loaded, _c_loaded = time.time(), time.process_time()  # [ours] budget clock starts after the instance is read
+ 
+     # pre-partitioning the problem
+     service_num = len(d)
+@@ -79,6 +80,7 @@
+ 
+     # Some containers might not be scheduled yet, solve them with first fit
+     x_int, u_free_cp = solve_remain_demands(d_r, d, x_int, u_free, s_full, service_node_level_list, anti_affinity_list)
++    _t_solved, _c_solved = time.time(), time.process_time()  # [ours] placement complete
+ 
+     # Result check
+     print('\r\n')
+@@ -92,6 +94,11 @@
+                                             machine_index_2_machine_ip_list, container_index_2_container_name_list)
+     with open(output_path, 'w', encoding='utf-8', ) as fp:
+         json.dump(schedule, fp, indent=True)
++    # [ours] timing sidecar (wall and process CPU seconds) for the fair-comparison runner
++    if os.environ.get("OURS_TIMING_OUT"):
++        with open(os.environ["OURS_TIMING_OUT"], "w") as _fh:
++            json.dump(dict(t_start=start_time, t_loaded=_t_loaded, t_solved=_t_solved, cpu_loaded=_c_loaded,
++                           cpu_solved=_c_solved, repo_ratio_pct=float(new_affinity_ratio)), _fh)
+ 
+     end_time = time.time()
+     print('Total runtime: %.3f seconds' % (end_time-start_time))
+--- a/source_code/OurSol_workflow_controller.py
++++ b/source_code/OurSol_workflow_controller.py
+@@ -52,6 +52,7 @@
+      machine_type_index_2_node_level_list, anti_affinity_list, global_traffic, \
+      service_index_2_container_index_dict, container_index_2_container_name_list = \
+      read_from_json_stream(input_json_stream)
++    _t_loaded, _c_loaded = time.time(), time.process_time()  # [ours] budget clock starts after the instance is read
+ 
+     # Data splitting
+     service_num = len(d)
+@@ -66,6 +67,7 @@
+ 
+     # Some containers might not be scheduled yet, solve them with first fit
+     x_int, u_free_cp = solve_remain_demands(d_r, d, x_int, u_free, s_full, service_node_level_list, anti_affinity_list)
++    _t_solved, _c_solved = time.time(), time.process_time()  # [ours] placement complete
+ 
+     # Result check
+     print('\r\n')
+@@ -79,6 +81,11 @@
+                                             machine_index_2_machine_ip_list, container_index_2_container_name_list)
+     with open(output_path, 'w', encoding='utf-8', ) as fp:
+         json.dump(schedule, fp, indent=True)
++    # [ours] timing sidecar (wall and process CPU seconds) for the fair-comparison runner
++    if os.environ.get("OURS_TIMING_OUT"):
++        with open(os.environ["OURS_TIMING_OUT"], "w") as _fh:
++            json.dump(dict(t_start=start_time, t_loaded=_t_loaded, t_solved=_t_solved, cpu_loaded=_c_loaded,
++                           cpu_solved=_c_solved, repo_ratio_pct=float(new_affinity_ratio)), _fh)
+     # print(schedule)
+ 
+     end_time = time.time()
+--- a/source_code/algorithm_selection/gcn/classifier.py
++++ b/source_code/algorithm_selection/gcn/classifier.py
+@@ -13,54 +13,70 @@
+ # limitations under the License.
+ 
+ import numpy as np
+-import torch
+-import dgl
+ import os
+-import sys
+-APP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..')
+-sys.path.append(APP_PATH)
+-from source_code.algorithm_selection.gcn.model import GCNClassifier
+-from source_code.algorithm_selection.gcn.graph_process import generate_graph
++
++# [ours] NumPy version of the network, so that neither PyTorch nor DGL is needed here. The trained weights
++# were converted once, unchanged, with PyTorch (baselines/rasa/convert_gcn.py of the MEXA repository) to
++# trained_model_np.npz, and the forward pass below re-implements exactly the repo model
++# (model.py: GraphConv(3,256) -> ReLU -> GraphConv(256,256) -> ReLU -> mean_nodes -> Linear(256,2))
++# with DGL GraphConv defaults (norm="both", bias=True, no edge weights) on the graph built by
++# graph_process.generate_graph followed by dgl.add_self_loop. The original code is the one that this
++# patch replaces (RASA repository, commit ccfc689).
++_W = None
++
++
++def _weights():
++    global _W
++    if _W is None:
++        f = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trained_model_np.npz"))
++        _W = {k: f[k] for k in f.files}
++    return _W
++
++
++def _graph_conv(src, dst, n, h, W, b):
++    # DGL GraphConv, norm=both: rst = D_in^-1/2 * A^T * D_out^-1/2 * h * W + b  (messages src -> dst)
++    out_deg = np.maximum(np.bincount(src, minlength=n), 1).astype(np.float32)
++    in_deg = np.maximum(np.bincount(dst, minlength=n), 1).astype(np.float32)
++    hs = h * (out_deg ** -0.5)[:, None]
++    agg = np.zeros((n, hs.shape[1]), dtype=np.float32)
++    np.add.at(agg, dst, hs[src])
++    rst = agg @ W
++    rst = rst * (in_deg ** -0.5)[:, None]
++    return rst + b
+ 
+ 
+ def get_method(cut_p, d_r, d):
+     """
+     This function uses the trained gcn model to select an appropriate algorithm for the sub-problem
++    (numpy re-implementation of the repo torch/dgl code, same inputs and outputs).
+ 
+-    :param cut_p: sub-problem's affinity data
+-    :param d_r: request resource matrix of the services in the sub-problem
+-    :param d: list of the number of containers of each services in the sub-problem
+     :return:
+         method: a selected label in {"cg", "mip"}
+     """
+-
+-    # Load the trained model
+-    model = GCNClassifier(3, 256, 2)
+-    try:
+-        model.load_state_dict(torch.load('algorithm_selection/gcn/trained_model'))
+-    except:
+-        model.load_state_dict(torch.load('../source_code/algorithm_selection/gcn/trained_model'))
+-    model.eval()
+-
+-    # generate feature matrix of the given sub-problem
+-    edge_key_list = []
+-    for edge in cut_p.keys():
+-        edge_key_list.append(edge)
++    Wt = _weights()
++    # generate feature matrix of the given sub-problem (same as repo: note it uses the arrays it is given)
++    edge_key_list = list(cut_p.keys())
+     feature = []
+     for i in range(len(d)):
+         feature.append(np.append(d_r[i], d[i]).tolist())
+-    g = generate_graph(edge_key_list, feature, cut_p)
+-    g = dgl.add_self_loop(g)
+-
+-    # predict the selected algorithm
+-    with torch.no_grad():
+-        pred = torch.softmax(model(g), 1)
+-        pred = torch.max(pred, 1)[1].view(-1)
+-        get_label = pred.detach().cpu().numpy().tolist()[0]
+-
+-        if get_label == 1:
+-            method = "cg"
+-        else:
+-            method = "mip"
+-
++    u, v = zip(*edge_key_list)
++    unique_node = np.unique(np.array(list(u) + list(v)))
++    pos = {int(x): k for k, x in enumerate(unique_node)}
++    src = np.array([pos[int(a)] for a in u], dtype=np.int64)
++    dst = np.array([pos[int(b)] for b in v], dtype=np.int64)
++    n = len(unique_node)
++    # dgl.add_self_loop: one self-loop per node
++    src = np.concatenate([src, np.arange(n)])
++    dst = np.concatenate([dst, np.arange(n)])
++    x = np.array(feature, dtype=np.float32)[unique_node]
++    h = np.maximum(_graph_conv(src, dst, n, x, Wt["conv1.weight"], Wt["conv1.bias"]), 0)
++    h = np.maximum(_graph_conv(src, dst, n, h, Wt["conv2.weight"], Wt["conv2.bias"]), 0)
++    hg = h.mean(axis=0, keepdims=True)
++    logits = hg @ Wt["classify.weight"].T + Wt["classify.bias"]
++    get_label = int(np.argmax(logits, axis=1)[0])
++    print("[ours] GCN algorithm selection: logits=%s -> %s" % (logits.tolist(), "cg" if get_label == 1 else "mip"))
++    if get_label == 1:
++        method = "cg"
++    else:
++        method = "mip"
+     return method
+--- a/source_code/scheduling_algorithm_pool/scheduler_column_generation/column_generation_one_iteration.py
++++ b/source_code/scheduling_algorithm_pool/scheduler_column_generation/column_generation_one_iteration.py
+@@ -52,6 +52,11 @@
+     # Deal with the results of the pricing model, get new patterns
+     all_a_gen = []  # store new patterns
+     all_mid_gen = []  # store the gained affinity of the new patterns
++    if model.SolCount == 0:
++        # [ours] pricing hit its 0.125 s TimeLimit before any feasible solution: no new column from this
++        # specification in this iteration (the original code raised AttributeError here)
++        print("[ours] pricing: no feasible solution within TimeLimit")
++        return None, None, 0.0, 0
+     if model.getObjective().getValue() > 0:
+         # Only if the objective of the pricing model is greater than 0.0
+         for idx_solution in range(num_sol):
+--- a/source_code/scheduling_algorithm_pool/scheduler_column_generation/initilal_solution/heuristic/initial_column_generation.py
++++ b/source_code/scheduling_algorithm_pool/scheduler_column_generation/initilal_solution/heuristic/initial_column_generation.py
+@@ -16,6 +16,7 @@
+ import numpy as np
+ from gurobipy import *
+ import copy
++import math  # [ours] gurobipy 12: math is no longer re-exported by "from gurobipy import *"
+ import os
+ import sys
+ APP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..')

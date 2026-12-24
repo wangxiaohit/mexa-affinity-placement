@@ -1,0 +1,10 @@
+MEXA: microservice affinity placement under a wall-clock budget
+Copyright 2026 Xiao Wang
+
+This product includes material derived from the RASA repository
+(https://github.com/bytedance/Service-Affinity-Scheduling, commit
+ccfc68931ab32fa301f759817c7db92ddc77d5f9), licensed under the Apache License 2.0:
+- the small instances in data_tools/small_instances/, cut from its instance M2;
+- baselines/rasa/trained_model_np.npz, its trained network weights converted to NumPy;
+- baselines/rasa/rasa_changes.patch, changes to its files.
+Its licence and notice are in baselines/rasa/LICENSE and baselines/rasa/Notice.txt.

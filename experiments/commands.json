@@ -1,0 +1,194 @@
+{
+"equal/MEXA_lost-traffic_draw": {"method": "MEXA, lost-traffic draw", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": false, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"equal/LNS": {"method": "LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "lns", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{}"]]]},
+"equal/METIS+LNS": {"method": "METIS+LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/pack", "--P", "8", "--T", "20.0", "--tag", "first", "--cps", "60"]],
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "file:{OUT}/pack/start.npz", "--method", "lns", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{}"]]]},
+"equal/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"equal/GA": {"method": "GA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run_gb.py", "--P", "8", "--alg", "ga", "--inst", "{INST}", "--seed", "{SEED}", "--T", "60", "--cps", "10,20,30,45,60", "--params", "{\"pop\": 16, \"pc\": 0.9, \"pmL\": 1, \"tour\": 2, \"elite\": 1}", "--tag", "ga", "--out", "{OUT}/solve"]]]},
+"equal/classic_LS": {"method": "classic LS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "clsv", "--k", "6", "--sub_tl", "2", "--opts", "{\"par\": \"indep\", \"acc\": \"lahc\", \"L\": 1, \"pu\": 1.0, \"kp\": 1, \"kq\": 1, \"ku\": 1}", "--tag", "ls", "--out", "{OUT}/solve"]]]},
+"equal/Lv": {"method": "Lv et al.", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["lv2019.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--tag", "lv", "--cps", "10,20,30,45,60", "--out", "{OUT}/solve"]]]},
+"equal/Ma": {"method": "Ma et al.", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["ma2026.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--pricing", "exact", "--pool", "4", "--qfrac", "all", "--seedcols", "1", "--tag", "ma", "--out", "{OUT}/solve"]]]},
+"equal/METIS": {"method": "METIS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--tag", "metis", "--cps", "10,20,30,45,60", "--out", "{OUT}/solve"]]]},
+"equal/POP": {"method": "POP", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run_rasa.py", "--alg", "pop", "--inst", "{INST}", "--seed", "{SEED}", "--T", "60", "--threads", "8", "--out", "{OUT}/solve"]]]},
+"equal/PSO": {"method": "PSO", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run_gb.py", "--P", "8", "--alg", "pso", "--inst", "{INST}", "--seed", "{SEED}", "--T", "60", "--cps", "10,20,30,45,60", "--params", "{\"n\": 24, \"w0\": 0.7298, \"w1\": 0.7298, \"c1\": 1.49618, \"c2\": 1.49618, \"turb\": 0}", "--tag", "pso", "--out", "{OUT}/solve"]]]},
+"equal/RASA": {"method": "RASA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run_rasa.py", "--alg", "rasa", "--inst", "{INST}", "--seed", "{SEED}", "--T", "60", "--threads", "8", "--out", "{OUT}/solve"]]]},
+"one_run/Hu": {"method": "Hu et al.", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["run_repo.py", "--alg", "applsci19", "--inst", "{INST}", "--out", "{OUT}/solve", "--seed", "{SEED}"]]]},
+"one_run/K8s+": {"method": "K8s+", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["run_repo.py", "--alg", "k8splus", "--inst", "{INST}", "--out", "{OUT}/solve", "--seed", "{SEED}"]]]},
+"development/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"held_out/LNS": {"method": "LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "lns", "--out", "{OUT}/solve"]]]},
+"held_out/Ma": {"method": "Ma et al.", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["ma2026.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--pricing", "exact", "--pool", "4", "--qfrac", "all", "--seedcols", "1", "--tag", "ma", "--out", "{OUT}/solve"]]]},
+"held_out/METIS+LNS": {"method": "METIS+LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "20.0", "--tag", "first", "--cps", "60", "--out", "{OUT}/pack"]],
+  ["solve", ["run.py", "--P", "8", "--start", "file:{OUT}/pack/start.npz", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "ml", "--out", "{OUT}/solve"]]]},
+"held_out/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "ours", "--out", "{OUT}/solve"]]]},
+"long/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"long/METIS+LNS": {"method": "METIS+LNS", "budget_s": 600, "code": "mexa", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "200.0", "--tag", "first", "--cps", "600", "--out", "{OUT}/pack"]],
+  ["solve", ["run.py", "--P", "8", "--start", "file:{OUT}/pack/start.npz", "--inst", "{INST}", "--T", "600", "--cps", "10,20,30,45,60,120,300,600", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "ml", "--out", "{OUT}/solve"]]]},
+"long/RASA": {"method": "RASA", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["run_rasa.py", "--alg", "rasa", "--inst", "{INST}", "--seed", "{SEED}", "--T", "600", "--threads", "8", "--out", "{OUT}/solve"]]]},
+"delivery/LNS": {"method": "LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "55", "--start", "greedy", "--method", "lns", "--k", "2", "--sub_tl", "2", "--cps", "55", "--opts", "{}"]]]},
+"delivery/Ma": {"method": "Ma et al.", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["ma2026.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "55", "--pricing", "exact", "--pool", "4", "--qfrac", "all", "--seedcols", "1"]]]},
+"delivery/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "55", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "55", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"delivery/METIS+LNS": {"method": "METIS+LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/pack", "--P", "8", "--T", "18.333333333333332", "--tag", "first", "--cps", "55"]],
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "55", "--start", "file:{OUT}/pack/start.npz", "--method", "lns", "--k", "2", "--sub_tl", "2", "--cps", "55", "--opts", "{}"]]]},
+"delivery/RASA": {"method": "RASA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run_rasa.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--alg", "rasa", "--threads", "8", "--T", "55"]]]},
+"phase1_draws/MEXA_lost-traffic_draw": {"method": "MEXA, lost-traffic draw", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": false, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"phase1_draws/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"redrawn_sets/MEXA_fixed_machine_sets": {"method": "MEXA, fixed machine sets", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": true, \"end\": false}}"]]]},
+"parallel/service_ownership": {"method": "service ownership", "budget_s": 60, "code": "parallel_controls", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false, \"svc\": true}}"]]]},
+"parallel/synchronised_searches": {"method": "synchronised searches", "budget_s": 60, "code": "parallel_controls", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false, \"par\": \"sync\"}}"]]]},
+"parallel/independent_searches": {"method": "independent searches", "budget_s": 60, "code": "parallel_controls", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false, \"par\": \"indep\"}}"]]]},
+"parallel/MEXA": {"method": "MEXA", "budget_s": 60, "code": "parallel_controls", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": false, \"fixed\": false, \"end\": false}}"]]]},
+"budgets/MEXA_10s": {"method": "MEXA", "budget_s": 10, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "10", "--cps", "10", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "T10", "--out", "{OUT}/solve"]]]},
+"budgets/MEXA_120s": {"method": "MEXA", "budget_s": 120, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "120", "--cps", "10,20,30,45,60,120", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "T120", "--out", "{OUT}/solve"]]]},
+"budgets/MEXA_20s": {"method": "MEXA", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "T20", "--out", "{OUT}/solve"]]]},
+"budgets/MEXA_300s": {"method": "MEXA", "budget_s": 300, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "300", "--cps", "10,20,30,45,60,120,300", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "T300", "--out", "{OUT}/solve"]]]},
+"budgets/MEXA_30s": {"method": "MEXA", "budget_s": 30, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "30", "--cps", "10,20,30", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "T30", "--out", "{OUT}/solve"]]]},
+"budgets/MEXA_600s": {"method": "MEXA", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "600", "--cps", "10,20,30,45,60,120,300,600", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "T600", "--out", "{OUT}/solve"]]]},
+"budgets/LNS": {"method": "LNS", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "600", "--cps", "10,20,30,45,60,120,300,600", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "lns", "--out", "{OUT}/solve"]]]},
+"budgets/Ma": {"method": "Ma et al.", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["ma2026.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "600", "--pricing", "exact", "--pool", "4", "--qfrac", "all", "--seedcols", "1", "--tag", "ma", "--out", "{OUT}/solve"]]]},
+"budgets/METIS+LNS": {"method": "METIS+LNS", "budget_s": 600, "code": "mexa", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "200.0", "--tag", "first", "--cps", "600", "--out", "{OUT}/pack"]],
+  ["solve", ["run.py", "--P", "8", "--start", "file:{OUT}/pack/start.npz", "--inst", "{INST}", "--T", "600", "--cps", "10,20,30,45,60,120,300,600", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "ml", "--out", "{OUT}/solve"]]]},
+"budgets/MEXA_600s_b": {"method": "MEXA", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "600", "--cps", "10,20,30,45,60,120,300,600", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "ours", "--out", "{OUT}/solve"]]]},
+"budgets/METIS": {"method": "METIS", "budget_s": 600, "code": "mexa", "steps": [
+  ["solve", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "600", "--tag", "metis", "--cps", "10,20,30,45,60,120,300,600", "--out", "{OUT}/solve"]]]},
+"occupancy/LNS": {"method": "LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "lns", "--out", "{OUT}/solve"]]]},
+"occupancy/classic_LS": {"method": "classic LS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "clsv", "--k", "6", "--sub_tl", "2", "--opts", "{\"par\": \"indep\", \"acc\": \"lahc\", \"L\": 1, \"pu\": 1.0, \"kp\": 1, \"kq\": 1, \"ku\": 1}", "--tag", "ls", "--out", "{OUT}/solve"]]]},
+"occupancy/Ma": {"method": "Ma et al.", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["ma2026.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--pricing", "exact", "--pool", "4", "--qfrac", "all", "--seedcols", "1", "--tag", "ma", "--out", "{OUT}/solve"]]]},
+"occupancy/METIS": {"method": "METIS", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--tag", "metis", "--cps", "10,20,30,45,60", "--out", "{OUT}/solve"]]]},
+"occupancy/METIS+LNS": {"method": "METIS+LNS", "budget_s": 60, "code": "mexa", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "20.0", "--tag", "first", "--cps", "60", "--out", "{OUT}/pack"]],
+  ["solve", ["run.py", "--P", "8", "--start", "file:{OUT}/pack/start.npz", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "ml", "--out", "{OUT}/solve"]]]},
+"occupancy/MEXA": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "ours", "--out", "{OUT}/solve"]]]},
+"occupancy/RASA": {"method": "RASA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run_rasa.py", "--alg", "rasa", "--inst", "{INST}", "--seed", "{SEED}", "--T", "60", "--threads", "8", "--out", "{OUT}/solve"]]]},
+"spread_cap/LNS": {"method": "LNS", "budget_s": 60, "code": "spread_cap", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "lns", "--out", "{OUT}/solve"]]]},
+"spread_cap/METIS+LNS": {"method": "METIS+LNS", "budget_s": 60, "code": "spread_cap", "steps": [
+  ["pack", ["metis_pack.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "20.0", "--tag", "first", "--cps", "60", "--out", "{OUT}/pack"]],
+  ["solve", ["run.py", "--P", "8", "--start", "file:{OUT}/pack/start.npz", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "2", "--sub_tl", "2", "--opts", "{}", "--tag", "ml", "--out", "{OUT}/solve"]]]},
+"spread_cap/MEXA": {"method": "MEXA", "budget_s": 60, "code": "spread_cap", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "ours", "--out", "{OUT}/solve"]]]},
+"small/Gurobi": {"method": "Gurobi", "budget_s": 1200, "code": "mexa", "steps": [
+  ["solve", ["gap_exact.py", "--inst", "{INST}", "--T", "1200", "--threads", "8", "--seed", "{SEED}", "--symbreak", "0", "--out", "{OUT}/solve"]]]},
+"small/MEXA_10s_P2": {"method": "MEXA", "budget_s": 10, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "2", "--start", "greedy", "--inst", "{INST}", "--T", "10", "--cps", "10", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "pmT10", "--out", "{OUT}/solve"]]]},
+"small/MEXA_60s_P2": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "2", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "pmT60", "--out", "{OUT}/solve"]]]},
+"small/MEXA_10s_P4": {"method": "MEXA", "budget_s": 10, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "4", "--start", "greedy", "--inst", "{INST}", "--T", "10", "--cps", "10", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "pmT10", "--out", "{OUT}/solve"]]]},
+"small/MEXA_60s_P4": {"method": "MEXA", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "4", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "pmT60", "--out", "{OUT}/solve"]]]},
+"replacement/both_phases_mu=1": {"method": "both phases, mu=1", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_run2.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu1", "--out", "{OUT}/solve", "--method", "miginc2", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 1, \"chi0\": 1e-30, \"traffic\": true}"]]]},
+"replacement/LNS_mu=1": {"method": "LNS, mu=1", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_run.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu1", "--out", "{OUT}/solve", "--method", "miglns", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 1}"]]]},
+"replacement/Phase_2_only_mu=1": {"method": "Phase 2 only, mu=1", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_p2.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu1", "--out", "{OUT}/solve", "--method", "migp2", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 1}"]]]},
+"replacement/repair_only": {"method": "repair only", "budget_s": 5, "code": "mexa", "steps": [
+  ["solve", ["mig_repair.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve"]]]},
+"replacement/MEXA_from_scratch": {"method": "MEXA from scratch", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "ours", "--out", "{OUT}/solve"]],
+  ["score", ["mig_score.py", "{OUT}/solve/{NAME}_hyb_greedy_T60_P8_s{SEED}_ours.json"]]]},
+"replacement/both_phases_mu=0.25": {"method": "both phases, mu=0.25", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_run2.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu0.25", "--out", "{OUT}/solve", "--method", "miginc2", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 0.25, \"chi0\": 1e-30, \"traffic\": true}"]]]},
+"replacement/both_phases_mu=4": {"method": "both phases, mu=4", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_run2.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu4", "--out", "{OUT}/solve", "--method", "miginc2", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 4, \"chi0\": 1e-30, \"traffic\": true}"]]]},
+"replacement/Phase_2_only_mu=0.25": {"method": "Phase 2 only, mu=0.25", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_p2.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu0.25", "--out", "{OUT}/solve", "--method", "migp2", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 0.25}"]]]},
+"replacement/Phase_2_only_mu=4": {"method": "Phase 2 only, mu=4", "budget_s": 20, "code": "mexa", "steps": [
+  ["solve", ["mig_p2.py", "--P", "8", "--start", "file:{REP}/{NAME}_repair.npz", "--inst", "{INST}", "--T", "20", "--cps", "10,20", "--seed", "{SEED}", "--k", "2", "--sub_tl", "2", "--tag", "mu4", "--out", "{OUT}/solve", "--method", "migp2", "--opts", "{\"x0\": \"{REP}/{NAME}_x0.npz\", \"mu\": 4}"]]]},
+"components/any_target": {"method": "any target", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyba", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "anytarget", "--out", "{OUT}/solve"]]]},
+"components/bundles_only": {"method": "bundles only", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}, \"taps\": {\"mip\": 0, \"bd_share\": 1.0, \"bd_adaptive\": 0, \"bd_max\": 1.0, \"nosweep\": 1}}", "--tag", "bundleonly", "--out", "{OUT}/solve"]]]},
+"components/no_annealing": {"method": "no annealing", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hybv", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"variant\": \"descent\", \"cls\": {\"traffic\": true}}", "--tag", "descent", "--out", "{OUT}/solve"]]]},
+"components/Phase_1_only": {"method": "Phase 1 only", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "cls", "--opts", "{\"acc\": \"sa\", \"chi0\": 0.6, \"tf\": 0.001, \"pu\": 0.0, \"rl\": 1.0, \"kp\": 3, \"kq\": 3, \"ku\": 3, \"ncal\": 3000, \"traffic\": true}", "--tag", "phase1only", "--out", "{OUT}/solve"]]]},
+"components/Phase_2_only": {"method": "Phase 2 only", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0, \"cls\": {\"traffic\": true}}", "--tag", "phase2only", "--out", "{OUT}/solve"]]]},
+"components/uniform_proposals": {"method": "uniform proposals", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"pu\": 1.0}}", "--tag", "uniform", "--out", "{OUT}/solve"]]]},
+"components/any_target_b": {"method": "any target", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "hyba", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "anytarget", "--out", "{OUT}/solve"]]]},
+"workers/MEXA_P=1": {"method": "MEXA, P=1", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "1", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "P1", "--out", "{OUT}/solve"]]]},
+"workers/MEXA_P=2": {"method": "MEXA, P=2", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "2", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "P2", "--out", "{OUT}/solve"]]]},
+"workers/MEXA_P=4": {"method": "MEXA, P=4", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "4", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true}}", "--tag", "P4", "--out", "{OUT}/solve"]]]},
+"subset_size/LNS_B_=3": {"method": "LNS, |B|=3", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "3", "--sub_tl", "2", "--opts", "{}", "--tag", "lns3", "--out", "{OUT}/solve"]]]},
+"subset_size/LNS_B_=4": {"method": "LNS, |B|=4", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "4", "--sub_tl", "2", "--opts", "{}", "--tag", "lns4", "--out", "{OUT}/solve"]]]},
+"subset_size/LNS_B_=6": {"method": "LNS, |B|=6", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "10,20,30,45,60", "--seed", "{SEED}", "--method", "lns", "--k", "6", "--sub_tl", "2", "--opts", "{}", "--tag", "lns6", "--out", "{OUT}/solve"]]]},
+"sensitivity/partner_host=random": {"method": "partner host = random", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--inst", "{INST}", "--seed", "{SEED}", "--out", "{OUT}/solve", "--P", "8", "--T", "60", "--start", "greedy", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--cps", "60", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"randhost\": true, \"fixed\": false, \"end\": false}}"]]]},
+"sensitivity/chi_0=0.3": {"method": "chi_0 = 0.3", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"chi0\": 0.3}}", "--tag", "chi30", "--out", "{OUT}/solve"]]]},
+"sensitivity/chi_0=0.9": {"method": "chi_0 = 0.9", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"chi0\": 0.9}}", "--tag", "chi90", "--out", "{OUT}/solve"]]]},
+"sensitivity/lambda=0.5": {"method": "lambda = 0.5", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.5, \"cls\": {\"traffic\": true}}", "--tag", "phi50", "--out", "{OUT}/solve"]]]},
+"sensitivity/lambda=0.9": {"method": "lambda = 0.9", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.9, \"cls\": {\"traffic\": true}}", "--tag", "phi90", "--out", "{OUT}/solve"]]]},
+"sensitivity/rho=0.5_s": {"method": "rho = 0.5 s", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"rl\": 0.5}}", "--tag", "rl05", "--out", "{OUT}/solve"]]]},
+"sensitivity/rho=2_s": {"method": "rho = 2 s", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"rl\": 2.0}}", "--tag", "rl20", "--out", "{OUT}/solve"]]]},
+"sensitivity/phi=1e-2": {"method": "phi = 1e-2", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"tf\": 0.01}}", "--tag", "tf2", "--out", "{OUT}/solve"]]]},
+"sensitivity/phi=1e-4": {"method": "phi = 1e-4", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["run.py", "--P", "8", "--start", "greedy", "--inst", "{INST}", "--T", "60", "--cps", "60", "--seed", "{SEED}", "--method", "hyb", "--k", "2", "--sub_tl", "2", "--opts", "{\"phi\": 0.75, \"cls\": {\"traffic\": true, \"tf\": 0.0001}}", "--tag", "tf4", "--out", "{OUT}/solve"]]]},
+"ma_split/Ma_alternative_split": {"method": "Ma et al., alternative split", "budget_s": 60, "code": "mexa", "steps": [
+  ["solve", ["ma2026.py", "--inst", "{INST}", "--seed", "{SEED}", "--P", "8", "--T", "60", "--pricing", "exact", "--pool", "4", "--qfrac", "share", "--seedcols", "1", "--tag", "mashare", "--out", "{OUT}/solve"]]]}
+}

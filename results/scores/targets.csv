@@ -1,0 +1,19 @@
+instance,placement,rule,percent_that_can_gain
+M2,start,uniform,5.977
+M2,start,largest gap,83.415
+M2,start,random partner host,70.503
+M2,final,uniform,4.144
+M2,final,largest gap,82.319
+M2,final,random partner host,61.203
+M4,start,random partner host,70.276
+M4,start,largest gap,88.219
+M4,start,uniform,3.234
+M4,final,largest gap,82.219
+M4,final,random partner host,59.709
+M4,final,uniform,1.876
+A21-1,start,largest gap,96.552
+A21-1,start,uniform,11.794
+A21-1,start,random partner host,86.403
+A21-1,final,largest gap,87.845
+A21-1,final,random partner host,72.853
+A21-1,final,uniform,8.145
