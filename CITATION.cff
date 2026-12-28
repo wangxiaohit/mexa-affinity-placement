@@ -4,7 +4,8 @@ title: "MEXA: microservice affinity placement under a wall-clock budget"
 type: software
 license: Apache-2.0
 repository-code: "https://github.com/wangxiaohit/mexa-affinity-placement"
-# TO FILL IN BEFORE RELEASE: version, date-released, and the paper as preferred-citation
+version: 1.0.0
+date-released: 2026-12-28
 authors:
   - family-names: Wang
     given-names: Xiao

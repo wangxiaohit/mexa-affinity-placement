@@ -220,10 +220,10 @@ def replacement():
         e = [r for r in W if (r["instance"], r["change"], r["search"], r["mu"], r["base_seed"]) == ("A22-1", "scale-out", a, "1", "300")]; v = [float(r["A"]) for r in e]; m = mean(float(r["fixed_percent"]) for r in e); q = next(r for r in X if (r["instance"], r["change"], r["search"], r["base_seed"]) == ("A22-1", "scale-out", a, "300"))
         t = "$A$ ranges from %.4f to %.4f with mean %.4f, " % (min(v), max(v), mean(v))
         if a == "both phases": need("repeats", "With both phases, " + t + "against %.4f in the table, and the share moved averages %.2f\\%%, against %.2f\\%% there" % (float(q["A"]), m, float(q["fixed_percent"])))
-        else: need("repeats", t + "and the share moved at fixed IDs averages %.2f\\%%; Table~\\ref{tab:migseed} gives the same two values" % m); assert "%.4f %.2f" % (mean(v), m) == "%.4f %.2f" % (float(q["A"]), float(q["fixed_percent"]))
+        else: need("repeats", t + "and the share moved at fixed IDs averages %.2f\\%%. Table~\\ref{tab:migseed} gives the same two values" % m); assert "%.4f %.2f" % (mean(v), m) == "%.4f %.2f" % (float(q["A"]), float(q["fixed_percent"]))
     need("mu", " and ".join(change.values()))
     t = lambda I, ch: [float(r["repair_s"]) for r in read("replacement-repair.csv") if r["instance"] in I and r["change"] == ch]; u, v, w = t(("M2", "A21-1", "A22-1"), "scale-out"), t(("M2", "A22-1"), "drain"), t(("A21-1",), "drain"); assert (len(u), len(v), len(w)) == (15, 10, 5)
-    need("repair time", "at most %.1f~s after a scale-out; after a drain, it takes %d~s to %d~s on M2 and A22-1 and %d~s to %d~s on A21-1" % (ceil(10 * max(u)) / 10, floor(min(v)), ceil(max(v)), floor(min(w)), ceil(max(w))))
+    need("repair time", "at most %.1f~s after a scale-out. After a drain, it takes %d~s to %d~s on M2 and A22-1 and %d~s to %d~s on A21-1" % (ceil(10 * max(u)) / 10, floor(min(v)), ceil(max(v)), floor(min(w)), ceil(max(w))))
 
 def phase1():
     P = read("phase1-runs.csv"); g = lambda st, i, a, c: [float(r[c]) for r in P if (r["study"], r["instance"], r["arm"]) == (st, i, a)]
@@ -258,7 +258,7 @@ def rasa_repair():
     need(t, "(%s\\% to %s\\%)".replace("%s", "{}").replace("\\%", "\\%").format(*k([100 * v for v in g(ALL, "unplaced_share")], 1)))
     need(t, "The repair adds %s~s to %s~s to RASA's run on A21-1 to A21-3, %s~s to %s~s on A21-full and, with both attempts, %s~s to %s~s on A22-1 to A22-3" % (*k(g(A21[1:], "repair_s"), 0), *k(g(A21[:1], "repair_s"), 0), *k(g(A22, "repair_s"), 0)))
     need(t, "All %d completed repairs are feasible" % len(g(ALL, "A", "yes")))
-    need(t, "%s to %s on Alibaba 2021 and %s to %s on A22-1 to A22-3 (single runs: %s to %s and %s to %s); the means of MEXA are %s to %s and %s to %s" % (*k(means(A21)), *k(means(A22)), *k(g(A21, "A", "yes")), *k(g(A22, "A", "yes")), *k([mean(M(i, "MEXA")) for i in A21]), *k([mean(M(i, "MEXA")) for i in A22])))
+    need(t, "%s to %s on Alibaba 2021 and %s to %s on A22-1 to A22-3 (%s to %s and %s to %s in single runs). The means of MEXA are %s to %s and %s to %s" % (*k(means(A21)), *k(means(A22)), *k(g(A21, "A", "yes")), *k(g(A22, "A", "yes")), *k([mean(M(i, "MEXA")) for i in A21]), *k([mean(M(i, "MEXA")) for i in A22])))
     need(t, "after %s~s to %s~s with both attempts" % k(g(("A22-L",), "repair_s"), 0)); assert not g(("A22-L",), "A", "yes") and all(r["attempts"] == "2" for r in X if r["instance"] in A22 + ["A22-L"])
 
 def longer():
